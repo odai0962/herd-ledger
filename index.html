@@ -1,221 +1,41 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>دفتر القطيع</title>
-<meta name="description" content="كل خروف إله صفحة: صورته ووزنه وعمره وتطعيمه الجاي، وكم كلّفك علف، وكم بتربح لو بعته اليوم.">
-<meta name="theme-color" content="#a5dcf3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 9a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v14a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z' fill='%23ffb71b'/%3E%3Ccircle cx='16' cy='9' r='2.500' fill='%23173a20'/%3E%3Cpath d='M11 17h10M11 22h10' stroke='%23173a20' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>المعروض للبيع</title><meta name="description" content="كل راس إله صفحة: صورته ووزنه وعمره وتطعيماته وسعره."><meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="assets/core.css">
 <style>
-:root{color-scheme:light;--ink:#14301b;--leaf:#2c6e35;--grass:#6fb544;--tag:#ffb71b;--soft:#eaf5e0;--mute:#53685a;--line:#d9e6cf;--red:#b3301c;--sky:#a5dcf3}
-*{box-sizing:border-box;min-width:0;margin:0}
-body{background:#fff;color:var(--ink);font:500 17px/1.55 "Baloo Bhaijaan 2","Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-weight:800;line-height:1.15;text-wrap:balance}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid #0b57a4;outline-offset:2px}
-.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
-.btn{min-height:50px;padding:0 22px;border-radius:14px;background:var(--leaf);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn.w{background:#fff;color:var(--ink)}.btn.s{background:var(--soft);color:var(--leaf)}
-
-/* المشهد */
-.scene{position:relative;background:var(--sky);overflow:hidden;min-height:clamp(480px,62vh,640px);display:flex;flex-direction:column}
-.scene>svg{position:absolute;inset:0;width:100%;height:100%}
-.scene .wrap{position:relative;width:100%;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;padding-block:16px;gap:12px}
-.top b{font-weight:800;font-size:25px}
-.scene h1{font-size:clamp(38px,5.600vw,68px);max-width:15ch;margin-top:14px}
-.scene p{font-size:clamp(17px,1.7vw,21px);margin-top:8px;max-width:38ch}
-
-/* سعر السوق */
-.market{background:var(--leaf);color:#fff}
-.market .wrap{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:18px 40px;align-items:center;padding-block:22px}
-.step span{display:block;font-size:15px;color:#d5eccb;margin-bottom:4px}
-.step div{display:flex;align-items:center;background:#1f5228;border-radius:14px;width:max-content}
-.step button{width:48px;height:52px;font-size:26px;font-weight:800;line-height:1}
-.step b{min-width:62px;text-align:center;font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}
-.sum{text-align:end}.sum span{display:block;color:#d5eccb;font-size:16px}
-.sum b{font-size:clamp(40px,5vw,60px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-.facts{display:flex;flex-wrap:wrap;gap:10px 44px;padding-block:26px 4px}
-.facts div{display:flex;align-items:baseline;gap:9px}.facts b{font-size:34px;font-weight:800;line-height:1}.facts span{color:var(--mute)}
-
-/* تطعيمات */
-.due{padding-block:26px 6px}
-.due h2,.herd h2{font-size:30px}
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:14px}
-.d{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff4d6;border-radius:18px;padding:12px 14px}
-.d.late{background:#fde3dc}
-.d b{display:block;font-weight:700;line-height:1.3}.d span{font-size:15px;color:#6b5312}.d.late span{color:var(--red);font-weight:700}
-.d .btn{min-height:44px;padding:0 16px;background:var(--ink)}
-.tag{display:inline-grid;place-items:center;background:var(--tag);color:var(--ink);font-weight:800;min-width:48px;height:52px;padding:12px 6px 0;border-radius:11px 11px 16px 16px;line-height:1;font-size:20px;position:relative;font-variant-numeric:tabular-nums}
-.tag::before{content:"";position:absolute;top:6px;width:7px;height:7px;border-radius:50%;background:#7b5200}
-
-/* القطيع */
-.herd{padding-block:32px 60px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 20px}
-.bar input{flex:1 1 200px;min-height:50px;border-radius:14px;border:2px solid var(--line);padding:0 16px;max-width:320px;background:#fff}
-.bar button{min-height:46px;padding:0 18px;border-radius:12px;background:var(--soft);font-weight:700;color:var(--leaf)}
-.bar button[aria-pressed=true]{background:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.sh{text-align:start;border-radius:24px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column;padding:0;transition:transform .2s;position:relative}
-.sh:hover{transform:translateY(-5px)}
-.ph{aspect-ratio:5/4;position:relative;overflow:hidden;background:var(--sky);width:100%}
-.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.sh .t{padding:12px 16px 16px;width:100%}
-.sh .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.sh h3{font-size:22px}.sh .k{color:var(--mute);font-size:15px}
-.sh .g{font-weight:800;font-size:23px;white-space:nowrap}.pos{color:#1d6b2a}.neg{color:var(--red)}
-.empty{padding:40px 0;color:var(--mute);font-size:19px}
-
-/* صفحة الخروف */
-.one{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100dvh}
-.pic{position:sticky;top:0;height:100dvh;background:var(--sky);overflow:hidden}
-.pic>svg,.pic>img{width:100%;height:100%;object-fit:cover;display:block}
-.pic .a{position:absolute;top:16px;inset-inline:16px;display:flex;justify-content:space-between;gap:8px}
-.pic .btn.w{box-shadow:0 3px 14px #14301b30}
-.body{padding:30px max(20px,3.500vw) 50px;display:grid;gap:26px;align-content:start}
-.name{display:flex;align-items:center;gap:16px}.name .tag{transform:scale(1.25);transform-origin:right center;margin-inline-end:12px}
-.name h1{font-size:40px}.name span{color:var(--mute)}
-.money{background:var(--leaf);color:#fff;border-radius:26px;padding:22px 24px}
-.money.loss{background:#8f2a18}
-.money>span{font-size:18px;color:#dff0d6}.money.loss>span,.money.loss dt{color:#ffe0d8}
-.money>b{display:block;font-size:clamp(52px,6vw,76px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-.money dl{display:grid;gap:6px;margin-top:12px;border-top:2px solid #ffffff38;padding-top:12px}
-.money dl div{display:flex;justify-content:space-between;gap:12px}.money dt{color:#dff0d6}.money dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.trio div{background:var(--soft);border-radius:18px;padding:14px 16px}.trio b{display:block;font-size:26px;font-weight:800;line-height:1.2}.trio span{color:var(--mute);font-size:15px}
-.body h2{font-size:25px;margin-bottom:10px}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.hd h2{margin:0}
-.chart{position:relative;touch-action:pan-y}.chart svg{width:100%;height:190px;display:block;overflow:visible}
-.tip{position:absolute;top:0;background:var(--ink);color:#fff;border-radius:10px;padding:4px 12px;font-size:15px;pointer-events:none;white-space:nowrap;transform:translateX(-50%)}
-.vac{list-style:none;padding:0;display:grid}.vac li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-block:10px;border-bottom:1px solid var(--line)}
-.vac small{color:var(--mute);font-size:15px;display:block}.vac .btn{min-height:44px;padding:0 16px}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts .wa{background:#1c8f47}
-.del{color:var(--red);text-decoration:underline;text-underline-offset:4px;min-height:44px;justify-self:start}
-dialog{border:0;padding:0;margin:auto;width:min(520px,calc(100vw - 24px));max-height:92dvh;border-radius:26px;color:var(--ink)}
-dialog::backdrop{background:#14301bb8}
-dialog form{padding:24px;display:grid;gap:14px}dialog h2{font-size:28px}
-label{display:grid;gap:4px;font-weight:700;font-size:16px}
-dialog input,dialog select{min-height:50px;width:100%;border:2px solid var(--line);border-radius:13px;padding:0 14px;background:#fff;font-size:17px;font-weight:500}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:14px;z-index:99;font-weight:700;transform:translateY(110px);transition:transform .3s}.toast.on{transform:none}
-footer{background:var(--ink);color:#cfe3cf;padding-block:26px;font-size:15px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer button{text-decoration:underline;min-height:32px}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){.one{grid-template-columns:minmax(0,1fr)}.pic{position:relative;height:auto;aspect-ratio:5/4}
- .market .wrap{grid-template-columns:auto auto;gap:14px}.sum{grid-column:1/-1;text-align:start}}
-@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sh .t{padding:10px 12px 12px}.sh h3{font-size:18px}.sh .g{font-size:18px}.sh .k{font-size:14px}
- .step b{min-width:52px;font-size:22px}.step button{width:44px}.scene{min-height:470px}.trio div{padding:12px}.trio b{font-size:21px}.facts{gap:10px 26px}.facts b{font-size:28px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-</head>
-<body>
-<div id="app"></div>
-<dialog id="dlg"></dialog>
-<div class="toast" id="toast" role="status"></div>
+body{background:#fff}h1,h2,h3,.d{font-family:"El Messiri",var(--ui);font-weight:700}.wrap{width:min(100% - 36px,1160px);margin:auto}
+.hd{display:flex;align-items:center;gap:12px;height:76px}.hd a.h{display:flex;align-items:center;gap:12px;text-decoration:none}.hd .logo.im{box-shadow:none;padding:0}.hd b{font:700 20px "El Messiri"}.hd .bk{margin-inline-start:auto;color:var(--mute);text-decoration:none;display:flex;gap:6px;align-items:center;min-height:44px;font-weight:500}
+.ho{position:relative;border-radius:26px;overflow:hidden;min-height:clamp(300px,46vw,460px);background:#33401c center 62%/cover;display:grid;align-content:end;color:#fff}.ho:before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(20 26 10/.05) 25%,rgb(20 26 10/.82))}.ho>div{position:relative;padding:26px clamp(20px,4vw,44px) 30px}.ho h1{font-size:clamp(30px,5.6vw,54px);line-height:1.25;max-width:17ch}.ho ul{display:flex;gap:8px 22px;flex-wrap:wrap;list-style:none;padding:0;margin-top:12px;font-weight:500}.ho li{display:flex;gap:7px;align-items:center}
+.br{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:34px 0 14px}.br h2{font-size:27px}.fl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 20px;padding:2px 18px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:24px 14px;padding-bottom:80px}.gr a{text-decoration:none;display:block}.gr .im{aspect-ratio:1;border-radius:18px;background:#e6e8e0 center/cover;position:relative;overflow:hidden}.no{position:absolute;top:10px;inset-inline-start:10px;background:#fff;border-radius:9px;padding:2px 10px;font-weight:700;font-size:15px}.np{position:absolute;inset:0;display:grid;place-items:center;color:#9aa18e}.gr h3{font-size:20px;margin-top:10px;line-height:1.4}.gr p{color:var(--mute);font-size:15px}.gr .pr{font-weight:700;font-size:18px;color:var(--brand-ink);margin-top:2px}
+@media(min-width:760px){.gr{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 22px}}
+.an{display:grid;gap:26px 52px;padding-bottom:130px}.an .pic{aspect-ratio:1;border-radius:26px;background:#e6e8e0 center/cover;position:relative}.an .no{font-size:19px;top:16px;inset-inline-start:16px;padding:4px 15px;border-radius:12px}.an h1{font-size:clamp(34px,7vw,50px)}.an .nt{font-size:18px;color:#3e453a;margin-top:4px}
+.st3{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;border-block:1px solid var(--line);padding:18px 0;margin:22px 0}.st3 span{color:var(--mute);font-size:14.5px;display:block}.st3 b{font-size:20px;font-weight:700;display:block;line-height:1.4}.vc h2{font-size:22px;margin-bottom:8px}.vc li{display:flex;gap:10px;align-items:center;padding:9px 0;font-weight:500}.vc ul{list-style:none;padding:0}.vc .ic{color:var(--ok)}
+.buy{display:flex;align-items:center;gap:18px;margin-top:26px}.buy .p{line-height:1.2}.buy .p b{font-size:30px;font-weight:700;white-space:nowrap}.buy .p span{color:var(--mute);font-size:14.5px;display:block}.buy .btn{flex:1}
+@media(max-width:859px){.buy{position:fixed;z-index:9;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}.buy .p b{font-size:24px}}
+@media(min-width:860px){.an{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;padding-bottom:60px}}
+</style></head><body><div id="root"><div class="boot" role="status" aria-label="بيفتح"><i></i></div></div>
+<script src="assets/core.js"></script><script src="data.js"></script>
 <script>
-{
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DAY=864e5,iso=d=>{d=new Date(d);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},ago=n=>{const d=new Date;d.setDate(d.getDate()-n);return iso(d)},at=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},days=(a,b)=>Math.round((at(b)-at(a))/DAY),today=()=>iso(Date.now());
-const nice=s=>at(s).toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'long'});
-const pl=(n,one,two,few,many)=>n==1?one:n==2?two:n>2&&n<11?n+' '+few:n+' '+many;
-const age=b=>{const m=Math.floor(days(b,today())/30.4);if(m<1)return pl(Math.max(1,days(b,today())),'يوم','يومين','أيام','يوم');if(m<24)return pl(m,'شهر','شهرين','شهور','شهر');const y=Math.floor(m/12);return pl(y,'سنة','سنتين','سنين','سنة')};
-const mny=n=>Math.round(n).toLocaleString('en-US');
-
-/* رسمة الخروف: كل واحد لونه ووجهه مختلف */
-const WOOL={white:['#fffdf6','#e2ddcf'],cream:['#f6e7c6','#d9c394'],gray:['#c9cbd0','#9fa3ab'],brown:['#8a5a3a','#67402a']},FACE={brown:['#7a4526','#5a2f18'],black:['#2b2b2e','#141416'],white:['#f4ead8','#d6c6a8']};
-function sheep(s,num=1){const[w,wd]=WOOL[s.w]||WOOL.white,[f,fd]=FACE[s.f]||FACE.brown,big=s.sex=='خروف';
- const leg=(x,c)=>`<path d="M${x} 150v52" stroke="${c}" stroke-width="15"/><path d="M${x-8} 200h16v10h-16z" fill="#1c1c1c"/>`;
- return `<ellipse cx="4" cy="211" rx="122" ry="11" fill="#14301b38"/>${leg(-46,fd)}${leg(62,fd)}
- <path d="M96 78c26-4 40 18 34 42s-22 32-36 22z" fill="${wd}"/>
- ${leg(-66,f)}${leg(42,f)}
- <path d="M-92 118c-20-16-10-46 14-46 0-26 34-36 48-18 12-20 46-20 56 0 18-14 48-2 46 22 26 2 36 34 16 50 4 24-24 40-44 28-14 16-42 14-52 0-14 12-42 10-50-6-22 6-42-10-34-30z" fill="${w}"/>
- <path d="M88 126c4 24-24 40-44 28-14 16-42 14-52 0-14 12-42 10-50-6-22 6-42-10-34-30-2-2-4-4-5-6 24 16 60 12 84 10 40-2 76-4 108-32 10 12 6 26-7 36z" fill="${wd}" opacity=".7"/>
- <path d="M-50 86c8-10 22-8 24 4M0 78c8-10 22-8 24 4M44 96c8-10 22-8 24 4M-20 116c8-10 22-8 24 4" fill="none" stroke="${wd}" stroke-width="5" stroke-linecap="round"/>
- <g><path d="M-70 58c-8 16-8 26 2 34l12-6c4-12 2-24-4-34z" fill="${fd}"/>
- <path d="M-124 96c-8-6-10-18-2-26 14-16 24-34 42-36 20-2 34 16 28 36-6 22-24 32-42 34-10 2-20-2-26-8z" fill="${f}"/>
- <path d="M-124 96c-8-6-10-18-2-26 4 10 14 16 24 14 6 8 4 16-2 20-8 0-15-3-20-8z" fill="${fd}"/><circle cx="-124" cy="80" r="2.500" fill="#000"/>
- <circle cx="-94" cy="58" r="5.500" fill="#111"/><circle cx="-95.500" cy="56" r="1.800" fill="#fff"/>
- <path d="M-100 34c-4-18 18-28 30-18 16-6 28 12 18 26-8 10-20 4-24 0-10 6-22 2-24-8z" fill="${w}"/>
- ${big?`<path d="M-66 32c24-18 50 4 40 26-8 16-28 12-28 0 0-8 10-8 12-2" fill="none" stroke="#b99a63" stroke-width="13" stroke-linecap="round"/><path d="M-60 32c20-12 38 4 32 20" fill="none" stroke="#e0c791" stroke-width="4" stroke-linecap="round"/>`:''}
- <path d="M-66 52c18 2 34 14 38 28-16 4-36-4-44-16z" fill="${f}"/><path d="M-60 57c12 2 22 10 26 18-12 0-24-6-30-12z" fill="${fd}"/>
- ${num?`<path d="M-50 74h26a5 5 0 0 1 5 5v18a8 8 0 0 1-8 8h-20a8 8 0 0 1-8-8V79a5 5 0 0 1 5-5z" fill="#ffb71b" stroke="#c98500" stroke-width="2"/><circle cx="-37" cy="79" r="2.500" fill="#7b5200"/><text x="-37" y="99" text-anchor="middle" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" font-size="19" fill="#14301b">${esc(s.id)}</text>`:''}</g>`}
-const field=(s,k=0,tall)=>`<svg viewBox="0 ${tall?'-90 400 500':'0 400 320'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect y="-200" width="400" height="720" fill="${['#a5dcf3','#bfe6f5','#ffd9a0','#c8e8dd'][k%4]}"/><circle cx="${70+k*47%260}" cy="58" r="26" fill="#fff6cf"/><path d="M0 190c70-50 150-40 210-14s130 10 190-24v370H0z" fill="#9ccf74"/><path d="M0 236c90-34 210-30 400 4v280H0z" fill="#6fb544"/><path d="M40 268l5-14 5 14M330 284l5-14 5 14M352 262l4-10 4 10M80 300l5-14 5 14" stroke="#3f8a34" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(208 76)">${sheep(s)}</g></svg>`;
-const okImg=v=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v||'');
-const face=(s,k,tall)=>okImg(s.img)?`<img src="${s.img}" alt="صورة ${esc(s.id)}">`:field(s,k,tall);
-
-/* أرقام تجريبية */
-const seed=()=>{const mk=(id,sex,w,f,born,came,buy,feed,ws,vac)=>({id,sex,w,f,born:ago(born),came:ago(came),buy,feed,ws:ws.map(([d,kg])=>({d:ago(d),kg})),vac:vac.map(([n,due])=>({n,due:ago(-due)})),vcost:3.5,img:''});
- return{price:4.6,feed:.28,sold:[],list:[
- mk('12','خروف','white','brown',232,120,112,1.4,[[120,27],[90,33],[60,39.5],[30,46],[3,52]],[['تسمم معوي',2],['جدري الأغنام',41]]),
- mk('7','خروف','cream','black',205,96,104,1.3,[[96,25],[64,31.5],[32,38],[4,44]],[['حمى قلاعية',-3],['تسمم معوي',52]]),
- mk('23','نعجة','white','black',760,300,150,1.1,[[300,48],[200,51],[100,54],[8,56]],[['طاعون المجترات',9]]),
- mk('31','خروف','gray','black',168,60,98,1.2,[[60,24],[30,29],[2,34.5]],[['تسمم معوي',18]]),
- mk('18','نعجة','brown','brown',540,210,138,1.1,[[210,41],[120,45],[40,48],[6,49.5]],[['جدري الأغنام',27]]),
- mk('40','خروف','white','white',122,34,92,.9,[[34,21],[17,24],[1,27.5]],[['تسمم معوي',6]]),
- mk('5','نعجة','cream','brown',1120,420,165,1.1,[[420,52],[240,56],[90,58],[12,59]],[['حمى قلاعية',63]]),
- mk('36','خروف','white','brown',190,80,101,1.3,[[80,25],[40,33],[5,41]],[['طاعون المجترات',33]])]}};
-const KEY='herd.v1';let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}if(!S?.list)S=seed();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('الذاكرة مليانة، احذف صورة أو أكثر')}};
-const kg=s=>s.ws.at(-1).kg,feedC=s=>Math.max(0,days(s.came,today()))*s.feed*S.feed,worth=s=>kg(s)*S.price,cost=s=>+s.buy+feedC(s)+(+s.vcost||0),gain=s=>worth(s)-cost(s),next=s=>[...s.vac].sort((a,b)=>a.due<b.due?-1:1)[0];
-const when=d=>{const n=days(today(),d);return n<-1?`متأخر ${pl(-n,'','يومين','أيام','يوم')}`:n==-1?'متأخر يوم':n==0?'اليوم':n==1?'بكرا':`بعد ${pl(n,'','يومين','أيام','يوم')}`};
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
-let flt='all',txt='';
-
-function market(){return`<div class="market"><div class="wrap"><div class="step"><span>سعر كيلو القايم</span><div><button data-m="price" data-s=".1" aria-label="زيد">+</button><b>${S.price.toFixed(2)}</b><button data-m="price" data-s="-.1" aria-label="نزّل">−</button></div></div><div class="step"><span>سعر كيلو العلف</span><div><button data-m="feed" data-s=".01" aria-label="زيد">+</button><b>${S.feed.toFixed(2)}</b><button data-m="feed" data-s="-.01" aria-label="نزّل">−</button></div></div><div class="sum"><span>لو بعت القطيع كله اليوم، ربحك</span><b>${mny(S.list.reduce((a,s)=>a+gain(s),0))} دينار</b></div></div></div>`}
-function home(){
- document.title='دفتر القطيع';
- const cast=S.list.slice(0,5),P=[[215,318,1.12],[545,352,.86],[815,452,.98],[1110,472,.8],[455,452,1.2]];
- $('#app').innerHTML=`<header class="scene"><svg viewBox="0 0 1280 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd2f0"/><stop offset="1" stop-color="#e2f5f7"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83c455"/><stop offset="1" stop-color="#5da23a"/></linearGradient></defs><rect width="1280" height="700" fill="url(#sk)"/><circle cx="560" cy="268" r="52" fill="#fff3b8"/><g fill="#fff"><path d="M300 210c0-22 30-30 42-14 10-22 48-20 54 4 22-4 32 22 14 32H312c-14-2-18-14-12-22zM40 270c0-18 24-24 34-12 8-18 40-16 44 4 18-4 26 18 12 26H50c-12-2-16-10-10-18z" opacity=".9"/></g><path d="M0 420c160-90 300-80 440-30s280 0 420-40 280-40 420 30v320H0z" fill="#b9dda0"/><path d="M0 480c200-80 420-60 640-10s440 10 640-40v270H0z" fill="#94cb69"/><g fill="#3d7a34"><path d="M690 446c-24-5-27-40 0-50 2-27 45-27 50 0 29 5 26 45-2 50z"/><path d="M60 470c-22-4-26-38 0-46 2-26 42-26 46 0 28 6 24 42-2 46z"/></g><path d="M714 444v24M83 468v24" stroke="#6b4a2a" stroke-width="9"/><path d="M0 560c260-60 520-40 760-10s400 0 520-30v180H0z" fill="url(#g1)"/>${cast.map((s,i)=>[P[i],s]).sort((a,b)=>a[0][1]-b[0][1]).map(([[x,y,k],s])=>`<g transform="translate(${x} ${y}) scale(${k})">${sheep(s)}</g>`).join('')}<path d="M0 676c60-12 120-12 180 0s120 12 180 0 120-12 180 0 120 12 180 0 120-12 180 0 120 12 180 0 120-12 200 0v30H0z" fill="#3f8a34"/></svg>
- <div class="wrap"><div class="top"><b>دفتر القطيع</b><button class="btn w" data-add>ضيف راس</button></div><h1>كم بتربح لو بعت اليوم؟</h1><p>وزنه وعلفه وتطعيمه، كل راس إله صفحة.</p></div></header>${market()}<main class="wrap"><div class="facts" id="facts"></div><section class="due" id="due"></section><section class="herd"><h2>القطيع</h2><div class="bar"><input id="find" type="search" inputmode="numeric" placeholder="دوّر برقم الحلقة" value="${esc(txt)}" aria-label="دوّر برقم الحلقة">${[['all','الكل'],['خروف','خرفان'],['نعجة','نعاج'],['win','بيربّحوا'],['lose','لسا خسرانين']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${flt==k}">${t}</button>`).join('')}</div><div class="grid" id="grid"></div></section></main><footer><div class="wrap"><span>القطيع والأسعار مثال تجريبي. بياناتك بتنحفظ على جهازك بس.</span><button data-reset>رجّع المثال</button></div></footer>`;parts()}
-function parts(){
- const n=S.list.length,kgs=S.list.reduce((a,s)=>a+kg(s),0);
- $('#facts').innerHTML=`<div><b>${n}</b><span>راس بالقطيع</span></div><div><b>${mny(kgs)}</b><span>كيلو قايم</span></div><div><b>${mny(S.list.reduce((a,s)=>a+feedC(s),0))}</b><span>دينار علف لليوم</span></div>${S.sold.length?`<div><b>${mny(S.sold.reduce((a,s)=>a+s.gain,0))}</b><span>دينار ربح من ${pl(S.sold.length,'راس مباع','راسين مباعين','روس مباعة','راس مباع')}</span></div>`:''}`;
- const due=S.list.flatMap(s=>s.vac.map((v,i)=>({s,v,i,n:days(today(),v.due)}))).filter(x=>x.n<=10).sort((a,b)=>a.n-b.n);
- $('#due').innerHTML=due.length?`<h2>تطعيمات قرّبت</h2><div class="dl">${due.map(({s,v,i,n})=>`<div class="d${n<0?' late':''}"><i class="tag" style="font-style:normal">${esc(s.id)}</i><div><b>${esc(v.n)}</b><span>${when(v.due)}، ${nice(v.due)}</span></div><button class="btn" data-vac="${esc(s.id)}" data-i="${i}">تطعّم</button></div>`).join('')}</div>`:'<h2>ما في تطعيمات بالعشر أيام الجاي</h2>';
- const l=S.list.filter(s=>(!txt||s.id.includes(txt))&&(flt=='all'||s.sex==flt||flt=='win'&&gain(s)>0||flt=='lose'&&gain(s)<=0));
- $('#grid').innerHTML=l.map(s=>{const g=gain(s);return`<button class="sh" data-go="${esc(s.id)}"><div class="ph">${face(s,S.list.indexOf(s))}</div><div class="t"><div class="r"><h3>${s.sex} ${esc(s.id)}</h3><span class="g ${g<0?'neg':'pos'}">${g<0?'خسارة':'ربح'} ${mny(Math.abs(g))}</span></div><div class="r k"><span>${kg(s)} كيلو</span><span>${age(s.born)}</span></div></div></button>`}).join('')||'<p class="empty">ما لقينا راس بهالمواصفات.</p>';
-}
-function one(id){
- const s=S.list.find(x=>x.id==id);if(!s){location.hash='';return}
- const o=s.sex=='نعجة'?'ها':'ه',g=gain(s),d=Math.max(0,days(s.came,today())),v=next(s),a=s.ws[0],z=s.ws.at(-1),dd=days(a.d,z.d),rate=dd>0?(z.kg-a.kg)/dd*1000:0;document.title=`${s.sex} ${s.id} | دفتر القطيع`;
- $('#app').innerHTML=`<div class="one"><div class="pic">${face(s,S.list.indexOf(s),1)}<div class="a"><a class="btn w" href="#">القطيع</a><button class="btn w" data-photo>صوّر${o}</button></div></div><div class="body">
- <div class="name"><i class="tag" style="font-style:normal">${esc(s.id)}</i><div><h1>${s.sex} رقم ${esc(s.id)}</h1><span>عندك من ${nice(s.came)}</span></div></div>
- <div class="money${g<0?' loss':''}"><span>لو بعت${o} اليوم ${g<0?'بتخسر':'بتربح'}</span><b>${mny(Math.abs(g))} دينار</b><dl><div><dt>سعر${o} اليوم (${kg(s)} كيلو × ${S.price.toFixed(2)})</dt><dd>${worth(s).toFixed(1)}</dd></div><div><dt>اشتريت${o} بـ</dt><dd>− ${(+s.buy).toFixed(1)}</dd></div><div><dt>علف ${pl(d,'يوم','يومين','أيام','يوم')} (${s.feed} كيلو باليوم)</dt><dd>− ${feedC(s).toFixed(1)}</dd></div><div><dt>تطعيم ودوا</dt><dd>− ${(+s.vcost).toFixed(1)}</dd></div></dl></div>
- <div class="trio"><div><b>${kg(s)} كيلو</b><span>الوزن</span></div><div><b>${age(s.born)}</b><span>العمر</span></div><div><b>${v?when(v.due):'خالص'}</b><span>${v?'تطعيم'+o+' الجاي':'التطعيم'}</span></div></div>
- <section><div class="hd"><h2>${rate>0?`بيزيد ${Math.round(rate)} غرام باليوم`:'الوزن'}</h2><button class="btn s" data-weigh>سجّل وزن</button></div><div class="chart" id="chart"></div></section>
- <section><div class="hd"><h2>التطعيمات</h2><button class="btn s" data-newvac>ضيف موعد</button></div><ul class="vac">${s.vac.length?s.vac.map((v,i)=>`<li><div>${esc(v.n)}<small>${when(v.due)}، ${nice(v.due)}</small></div><button class="btn s" data-vac="${esc(s.id)}" data-i="${i}">تطعّم</button></li>`).join(''):'<li>ما في مواعيد مسجّلة</li>'}</ul></section>
- <div class="acts"><button class="btn" data-sell>بعت${o}</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`للبيع: ${s.sex} رقم ${s.id}\nالوزن: ${kg(s)} كيلو قايم\nالعمر: ${age(s.born)}\nالسعر: ${mny(worth(s))} دينار`)}">اعرض${o} عالواتساب</a></div><button class="del" data-del>احذف من الدفتر</button></div></div>`;
- chart(s);scrollTo(0,0)}
-function chart(s){const c=$('#chart'),W=c.clientWidth,H=190,t=34,b=28,p=18,ws=s.ws,x0=+at(ws[0].d),x1=+at(ws.at(-1).d)||x0+1,lo=Math.min(...ws.map(w=>w.kg)),hi=Math.max(...ws.map(w=>w.kg)),pad=Math.max(2,(hi-lo)*.2),X=w=>ws.length<2?W/2:p+(at(w.d)-x0)/(x1-x0||1)*(W-2*p),Y=w=>t+(hi+pad-w.kg)/(hi-lo+2*pad)*(H-t-b),pts=ws.map(w=>[X(w),Y(w)]);
- const path='M'+pts.map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L'),e=pts.at(-1),f=pts[0];
- c.innerHTML=`<svg role="img" aria-label="الوزن من ${ws[0].kg} إلى ${ws.at(-1).kg} كيلو"><path d="M0 ${H-b}H${W}" stroke="#d9e6cf" stroke-width="1"/><path d="${path}L${e[0]} ${H-b}L${f[0]} ${H-b}Z" fill="#6fb544" opacity=".22"/><path d="${path}" fill="none" stroke="#2c6e35" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path id="cx" stroke="#14301b" stroke-width="1" d=""/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#2c6e35" stroke="#fff" stroke-width="2"/>`).join('')}<g font-size="15" fill="#53685a" font-family="Baloo Bhaijaan 2,sans-serif"><text x="2" y="${H-6}" text-anchor="end">${nice(ws[0].d)}</text>${ws.length>1?`<text x="${W-2}" y="${H-6}" text-anchor="start">${nice(ws.at(-1).d)}</text>`:''}<g id="lb" font-weight="800" font-size="18" fill="#14301b"><text x="${f[0]}" y="${f[1]-14}" text-anchor="middle">${ws[0].kg}</text>${ws.length>1?`<text x="${e[0]}" y="${e[1]-14}" text-anchor="middle">${ws.at(-1).kg}</text>`:''}</g></g></svg><div class="tip" hidden></div>`;
- const tip=c.querySelector('.tip'),cx=c.querySelector('#cx'),lb=c.querySelector('#lb');
- c.onpointermove=c.onpointerdown=ev=>{const mx=ev.clientX-c.getBoundingClientRect().left;let k=0;pts.forEach((q,i)=>{if(Math.abs(q[0]-mx)<Math.abs(pts[k][0]-mx))k=i});tip.hidden=false;tip.textContent=`${ws[k].kg} كيلو، ${nice(ws[k].d)}`;const h=tip.offsetWidth/2;tip.style.left=Math.max(h,Math.min(W-h,pts[k][0]))+'px';cx.setAttribute('d',`M${pts[k][0]} ${t}V${H-b}`);lb.style.opacity=0};
- c.onpointerleave=()=>{tip.hidden=true;cx.setAttribute('d','');lb.style.opacity=1}}
-const cur=()=>decodeURIComponent(location.hash.slice(1)),me=()=>S.list.find(s=>s.id==cur());
-const route=()=>{cur()?one(cur()):home()};
-function ask(title,html,ok,cta='احفظ'){const d=$('#dlg');d.innerHTML=`<form method="dialog"><h2>${title}</h2>${html}<div class="two"><button class="btn" value="ok">${cta}</button><button class="btn s" value="x" formnovalidate>إلغاء</button></div></form>`;d.onclose=null;const f=d.querySelector('form');f.onsubmit=e=>{if(e.submitter?.value=='x')return;const r=ok(Object.fromEntries(new FormData(f)));if(r){e.preventDefault();toast(r)}};d.showModal()}
-const num=(n,l,v,st='any',mn='.1')=>`<label>${l}<input name="${n}" type="number" inputmode="decimal" step="${st}" min="${mn}" value="${v}" required></label>`;
-function photo(cb){const f=Object.assign(document.createElement('input'),{type:'file',accept:'image/*'});f.onchange=async()=>{try{const b=await createImageBitmap(f.files[0]),k=Math.min(1,720/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))}catch{toast('ما قدرت أفتح هالصورة')}};f.click()}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('dialog'))return;const d=b.dataset;
- if(d.go)location.hash=encodeURIComponent(d.go);
- else if(d.m){S[d.m]=Math.max(.01,Math.round((S[d.m]+ +d.s)*100)/100);save();const y=scrollY,m=document.createElement('div');m.innerHTML=market();$('.market').innerHTML=m.firstChild.innerHTML;$(`[data-m="${d.m}"][data-s="${d.s}"]`)?.focus();parts();scrollTo(0,y)}
- else if(d.f){flt=d.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x==b));parts()}
- else if('reset'in d){if(confirm('ترجّع المثال وتمسح اللي سجلته؟')){S=seed();save();route()}}
- else if(d.vac){const s=S.list.find(x=>x.id==d.vac),v=s.vac[d.i];ask(`${esc(v.n)} لرقم ${esc(s.id)}`,`<p>بنسجّل إنه تطعّم اليوم. متى الموعد الجاي؟</p><label>الموعد الجاي<select name="n"><option value="180">بعد 6 شهور</option><option value="21">بعد 3 أسابيع</option><option value="365">بعد سنة</option><option value="0">ما في موعد ثاني</option></select></label>${num('c','كم كلّفك؟ (دينار)',1.5,'any','0')}`,r=>{s.vcost=Math.round((s.vcost+ +r.c)*100)/100;+r.n?v.due=ago(-r.n):s.vac.splice(d.i,1);save();route();toast('تسجّل التطعيم')},'تطعّم')}
- else if('add'in d)ask('راس جديد',`<div class="two"><label>رقم الحلقة<input name="id" inputmode="numeric" maxlength="6" required></label><label>النوع<select name="sex"><option>خروف</option><option>نعجة</option></select></label></div><div class="two">${num('kg','الوزن (كيلو)','')}${num('m','العمر (شهور)','','any','0')}</div><div class="two">${num('buy','اشتريته بكم؟','','any','0')}${num('feed','علف باليوم (كيلو)',1.2)}</div><div class="two"><label>لون الصوف<select name="w"><option value="white">أبيض</option><option value="cream">بيج</option><option value="gray">رمادي</option><option value="brown">بني</option></select></label><label>لون الوجه<select name="f"><option value="brown">بني</option><option value="black">أسود</option><option value="white">أبيض</option></select></label></div><label>أول تطعيم (تسمم معوي)<input type="date" name="v" value="${ago(-14)}" required></label>`,r=>{const id=r.id.trim();if(!id)return'اكتب رقم الحلقة';if(S.list.some(s=>s.id==id))return'هالرقم موجود عندك';S.list.unshift({id,sex:r.sex,w:r.w,f:r.f,born:ago(Math.round(r.m*30.4)),came:today(),buy:+r.buy,feed:+r.feed,ws:[{d:today(),kg:+r.kg}],vac:[{n:'تسمم معوي',due:r.v}],vcost:0,img:''});save();location.hash=encodeURIComponent(id)},'ضيفه');
- else{const s=me();if(!s)return;
-  if('weigh'in d)ask('كم وزنه اليوم؟',num('kg','الوزن (كيلو)',kg(s)),r=>{const l=s.ws.at(-1);l.d==today()?l.kg=+r.kg:s.ws.push({d:today(),kg:+r.kg});save();route();toast('تسجّل الوزن')});
-  if('newvac'in d)ask('موعد تطعيم',`<label>اسم التطعيم<input name="n" maxlength="30" required></label><label>التاريخ<input type="date" name="v" value="${ago(-30)}" required></label>`,r=>{s.vac.push({n:r.n,due:r.v});save();route()});
-  if('sell'in d)ask(`بعت رقم ${esc(s.id)}`,num('p','بكم بعته؟ (دينار)',Math.round(worth(s))),r=>{const g=r.p-cost(s);S.sold.push({id:s.id,d:today(),p:+r.p,gain:g});S.list=S.list.filter(x=>x!=s);save();location.hash='';toast(g>=0?`مبروك، ربحت ${mny(g)} دينار`:`خسرت ${mny(-g)} دينار`)},'بعته');
-  if('del'in d&&confirm(`تحذف رقم ${s.id} من الدفتر؟`)){S.list=S.list.filter(x=>x!=s);save();location.hash=''}
-  if('photo'in d)photo(i=>{s.img=i;save();route()})}});
-document.addEventListener('input',e=>{if(e.target.id=='find'){txt=e.target.value.trim();parts()}});
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const s=me();s&&$('#chart')&&chart(s)},120)});
-route();
-}
-</script>
-</body>
-</html>
+(async()=>{
+const q=()=>new URLSearchParams(location.search);
+/* صاحب المزرعة لما يمسح الرقم بموبايله بتفتحله صفحة الراس الكاملة */
+if(q().get('t')){const k=await kv.get(APP+':key').catch(()=>0);if(k&&k.id==q().get('s'))return location.replace('admin/#herd/'+q().get('a'))}
+const S=await openPublic({app:APP,seed:norm(SEED),norm}),R=$('#root');let br='';
+const url=a=>{const p=q();p.delete('t');a?p.set('a',a):p.delete('a');return'?'+p},money=n=>`${Math.round(n)} د.أ`;
+const NP=`<span class="np">${ic('cam',34)}</span>`;
+const card=x=>`<a href="${url(x.id)}" data-l="${x.id}"><div class="im" style="background-image:url('${esc(S.src(x.img))}')">${x.img?'':NP}<span class="no">${esc(x.tag)}</span></div><h3>${esc(x.breed)}</h3><p>${x.kg} كغ، ${age(x.born)}</p><div class="pr">${money(x.price)}</div></a>`;
+function draw(){const b=S.pub.brand;applyBrand(b,S);if(S.missing){R.innerHTML=`<div class="empty" style="min-height:90vh;align-content:center">${ic('refresh')}<b>الصفحة ما فتحت</b><p>تأكد من النت وجرّب مرة ثانية.</p><button class="btn" onclick="location.reload()">جرّب مرة ثانية</button></div>`;return}
+ const id=q().get('a'),L=S.pub.sale,x=L.find(x=>x.id==id),hd=`<header class="wrap hd"><a class="h" href="${url()}" data-l="">${logo(b,S)}<b>${esc(b.name)}</b></a>${id?`<a class="bk" href="${url()}" data-l="">${ic('list',18)}كل المعروض</a>`:''}</header>`;
+ if(x)return one(x,hd,b);document.title=b.name;const B=[...new Set(L.map(x=>x.breed))],V=L.filter(x=>!br||x.breed==br);
+ R.innerHTML=hd+`<main class="wrap">${id?`<div class="empty" style="padding:26px 0 0">${ic('tag')}<b>هالراس مش معروض للبيع هلأ</b><p>شوف الموجود، أو اسأل صاحب المزرعة.</p></div>`:`<section class="ho" style="background-image:url('${esc(S.src(b.cover))}')"><div><h1>${esc(b.tag||b.name)}</h1><ul>${b.addr?`<li>${ic('pin',18)}${esc(b.addr)}</li>`:''}${b.from&&b.to?`<li>${ic('clock',18)}من ${h12(b.from)} لـ ${h12(b.to)}</li>`:''}</ul></div></section>`}
+ <div class="br"><h2>المعروض للبيع</h2><span class="mute">${ct(L.length,'راس واحد','راسين','روس','راس')}</span></div>${B.length>1?`<div class="fl"><button class="chip" data-b="" aria-pressed="${!br}">الكل</button>${B.map(k=>`<button class="chip" data-b="${esc(k)}" aria-pressed="${br==k}">${esc(k)}</button>`).join('')}</div>`:''}
+ ${V.length?`<div class="gr">${V.map(card).join('')}</div>`:`<div class="empty">${ic('tag')}<b>ما في شي معروض هلأ</b><p>ارجع شوف بعد كم يوم.</p></div>`}</main>`}
+function one(x,hd,b){document.title=`${x.breed} رقم ${x.tag} | ${b.name}`;
+ R.innerHTML=hd+`<main class="wrap an"><div class="pic" style="background-image:url('${esc(S.src(x.img))}')" role="img" aria-label="صورة ${esc(x.breed)} رقم ${esc(x.tag)}">${x.img?'':NP}<span class="no">رقم ${esc(x.tag)}</span></div><div><h1>${esc(x.breed)}</h1>${x.note?`<p class="nt">${esc(x.note)}</p>`:''}
+ <div class="st3"><div><span>الوزن</span><b>${x.kg} كغ</b><span>${x.wd?fdate(x.wd):''}</span></div><div><span>العمر</span><b>${age(x.born)||'غير محدد'}</b></div><div><span>الجنس</span><b>${SX[x.sex]}</b></div></div>
+ ${x.v.length?`<section class="vc"><h2>تطعيماته</h2><ul>${x.v.map(v=>`<li>${ic('check',19)}${esc(v)}</li>`).join('')}</ul></section>`:''}
+ <div class="buy"><div class="p"><span>السعر</span><b>${money(x.price)}</b></div><a class="btn big" target="_blank" rel="noopener" href="${wa(b.phone,`مرحبا ${b.name}، بدي أسأل عن ${x.breed} رقم ${x.tag}، وزنه ${x.kg} كغ وسعره ${Math.round(x.price)} د.أ. لسا موجود؟`)}">${ic('msg',19)}اسأل عنه عالواتساب</a></div></div></main>`}
+R.addEventListener('click',e=>{const a=e.target.closest('[data-l]'),c=e.target.closest('[data-b]');if(a){e.preventDefault();history.pushState(null,'',url(a.dataset.l));draw();scrollTo(0,0)}else if(c){br=c.dataset.b;draw()}});
+onpopstate=draw;S.on(k=>{if(k=='pub'||k=='img'){const y=scrollY;draw();scrollTo(0,y)}});draw();
+})()
+</script></body></html>
