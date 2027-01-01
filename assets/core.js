@@ -47,15 +47,20 @@ class Mq{
   w.onopen=()=>this.pkt(16,[...this.s('MQTT'),4,2,0,50,...this.s('sh'+uid()+uid())]);
   w.onmessage=e=>{const a=new Uint8Array(e.data),m=new Uint8Array(buf.length+a.length);m.set(buf);m.set(a,buf.length);buf=m;
    for(;;){if(buf.length<2)return;let n=0,k=1,s=0,b;do{if(k>=buf.length)return;b=buf[k++];n+=(b&127)<<s;s+=7}while(b&128);if(buf.length<k+n)return;const h=buf[0],body=buf.slice(k,k+n);buf=buf.slice(k+n);this.on(h>>4,body)}};
-  w.onclose=()=>{const was=this.ok;this.ok=false;this.ack.clear();clearInterval(this.t);if(was)this.onstate(this);setTimeout(()=>this.go(),this.wait=Math.min(this.wait*2,45000))}}
+  w.onclose=()=>{const was=this.ok;this.ok=this.conn=false;this.ack.clear();clearInterval(this.t);if(this.dead)return;if(was)this.onstate(this);setTimeout(()=>this.go(),this.wait=Math.min(this.wait*2,45000))}}
  on(t,b){
-  if(t==2&&b[1]==0){this.pkt(130,[0,1],...this.subs.map(s=>[...this.s(s),0]));this.t=setInterval(()=>this.ws.readyState==1&&this.pkt(192,[]),30000)}
+  if(t==2&&b[1]==0){this.conn=true;this.pkt(130,[0,1],...this.subs.map(s=>[...this.s(s),0]));this.t=setInterval(()=>this.ws.readyState==1&&this.pkt(192,[]),30000)}
   else if(t==9){this.ok=true;this.wait=1200;this.seen.clear();this.onstate(this,true);for(const k of this.out.keys())this.pub(k)}
   else if(t==4){const a=this.ack.get(b[0]*256+b[1]);this.ack.delete(b[0]*256+b[1]);if(a&&this.out.get(a[0])===a[1])this.out.delete(a[0]);this.onstate(this)}
   else if(t==3){const n=b[0]*256+b[1];this.onmsg(TD.decode(b.subarray(2,2+n)),TD.decode(b.subarray(2+n)))}}
  pub(k){const v=this.out.get(k),id=this.pid=this.pid%65000+1;this.ack.set(id,[k,v]);this.pkt(0x33,this.s(k),[id>>8,id&255],TE.encode(v))}
  send(k,v){this.out.set(k,v);if(this.ok)this.pub(k)}
+ sub(a){this.subs=[...new Set([...this.subs,...a])];if(this.conn)this.pkt(130,[0,2],...a.map(s=>[...this.s(s),0]))}
+ stop(){this.dead=true;this.ws?.close()}
 }
+
+/* خزنة المفاتيح موقّعة، ومعها سجل الدخول بالإيميل */
+const vaultText=m=>`v|${m.v}|${m.ct}`+(m.lg?'|'+m.lg:'');
 
 /* المحل */
 class Shop{
@@ -81,12 +86,12 @@ class Shop{
   const m=JSON.parse(raw);n?.seen.set(t,m.v);
   if(t=='p'){if(await this.takePub(m)){this.emit('pub')}}
   else if(t.startsWith('r/')){if(this.aes&&await this.takeRec(t.slice(2),m))this.emit('rec',t.slice(2))}
-  else if(t=='v'){if(await idOf(m.pub)==this.id&&await SC.verify(SG,await verKey(m.pub),un(m.sig),TE.encode(`v|${m.v}|${m.ct}`)))this.onvault?.(m)}
+  else if(t=='v'){if(await idOf(m.pub)==this.id&&await SC.verify(SG,await verKey(m.pub),un(m.sig),TE.encode(vaultText(m))))this.onvault?.(m)}
   else for(const p in this.extra)if(t.startsWith(p))await this.extra[p](t.slice(p.length),m)}catch{}}
  send(t,v){this.nets.forEach(n=>n.send(this.base+t,v));this.stat()}
  /* أي شي ناقص عند الوسيط بينبعت من جديد */
  heal(n){if(!n.ok)return;const need=(t,v,m)=>{if((n.seen.get(t)||0)<v&&!n.out.has(this.base+t))n.send(this.base+t,typeof m=='string'?m:JSON.stringify(m))};
-  if(this.pm)need('p',this.pv,this.pm);if(this.vault)need('v',this.vault.v,this.vault);
+  if(this.pm)need('p',this.pv,this.pm);if(this.vault)need('v',this.vault.v,this.vault);if(this.vault?.lg){const[t,m]=JSON.parse(this.vault.lg);if(!n.out.has(t))n.send(t,JSON.stringify(m))}
   for(const h of new Set((JSON.stringify(this.pub)+JSON.stringify([...this.recs.values()])).match(/i:[\w-]{16}/g)||[]))if(this.imgs.has(h.slice(2)))need('i/'+h.slice(2),1,this.imgs.get(h.slice(2)));
   kv.all(this.k('r:')).then(a=>a.forEach(([r,m])=>need('r/'+r,m.v,m)));this.onheal?.(need);this.stat()}
  sig(s){return SC.sign(SG,this.sign,TE.encode(s)).then(b64)}
